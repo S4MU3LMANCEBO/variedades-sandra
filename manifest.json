@@ -1,0 +1,28 @@
+
+{
+    "id": "./",
+    "name": "Sandra Variedades",
+    "short_name": "Sandra",
+    "description": "Sistema de gestión de inventario y ventas de Sandra Variedades",
+    "lang": "es-DO",
+    "start_url": "./index.html",
+    "scope": "./",
+    "display": "standalone",
+    "orientation": "any",
+    "background_color": "#f5f6fa",
+    "theme_color": "#dc2626",
+    "icons": [
+        {
+            "src": "img/icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "any"
+        },
+        {
+            "src": "img/icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any"
+        }
+    ]
+}

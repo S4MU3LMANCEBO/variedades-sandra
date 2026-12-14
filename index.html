@@ -1,0 +1,209 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Sandra Variedades | Inventario y Ventas</title>
+
+<!-- CONFIGURACIÓN PWA -->
+
+<link rel="manifest" href="manifest.json">
+
+<meta name="theme-color" content="#dc2626">
+
+<meta name="mobile-web-app-capable" content="yes">
+
+<meta name="apple-mobile-web-app-capable" content="yes">
+
+<meta name="apple-mobile-web-app-status-bar-style"
+      content="default">
+
+<meta name="apple-mobile-web-app-title"
+      content="Sandra Variedades">
+
+<link rel="apple-touch-icon"
+      href="img/icon-192.png">
+
+<link rel="icon"
+      type="image/png"
+      href="img/icon-192.png">
+
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body>
+
+    <div class="app">
+
+        <aside class="sidebar" id="sidebar">
+
+            <div class="brand">
+                <img src="img\logo.jpg.png" alt="Sandra Variedades">
+                <span>Inventario y ventas</span>
+            </div>
+
+            <div class="menu-label">MENÚ PRINCIPAL</div>
+
+            <nav id="navigation">
+
+                <button class="nav-item active" data-page="inicio">
+                    <i class="fa-solid fa-house"></i>
+                    <span>Panel principal</span>
+                </button>
+
+                <button class="nav-item" data-page="catalogo">
+                    <i class="fa-solid fa-store"></i>
+                    <span>Catálogo</span>
+                </button>
+
+                <button class="nav-item" data-page="productos">
+                    <i class="fa-solid fa-box"></i>
+                    <span>Productos</span>
+                </button>
+
+                <button class="nav-item" data-page="entradas">
+                    <i class="fa-solid fa-truck-ramp-box"></i>
+                    <span>Entradas</span>
+                </button>
+
+                <button class="nav-item" data-page="ventas">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span>Ventas</span>
+                </button>
+
+                <button class="nav-item" data-page="clientes">
+                    <i class="fa-solid fa-users"></i>
+                    <span>Clientes</span>
+                </button>
+
+                <button class="nav-item" data-page="cobros">
+                    <i class="fa-solid fa-wallet"></i>
+                    <span>Cuentas por cobrar</span>
+                </button>
+
+                <button class="nav-item" data-page="ajustes">
+                    <i class="fa-solid fa-boxes-stacked"></i>
+                    <span>Ajustes de inventario</span>
+                </button>
+
+                <button class="nav-item" data-page="alertas">
+                    <i class="fa-solid fa-bell"></i>
+                    <span>Alertas</span>
+                </button>
+
+                <button class="nav-item" data-page="reportes">
+                    <i class="fa-solid fa-chart-column"></i>
+                    <span>Reportes</span>
+                </button>
+
+                <div class="menu-label">ADMINISTRACIÓN</div>
+
+                <button class="nav-item" data-page="respaldo">
+                    <i class="fa-solid fa-database"></i>
+                    <span>Copias de seguridad</span>
+                </button>
+
+                <button class="nav-item" data-page="configuracion">
+                    <i class="fa-solid fa-gear"></i>
+                    <span>Configuración</span>
+                </button>
+
+            </nav>
+
+            <div class="sidebar-footer">
+                Sandra Variedades<br>
+                Versión 1.0
+            </div>
+
+        </aside>
+
+        <main class="main">
+
+            <header class="header">
+
+                <div class="header-left">
+
+                    <button class="icon-button" id="menuButton">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+
+                    <div>
+                        <h1 id="pageTitle">Panel principal</h1>
+                        <p id="currentDate"></p>
+                    </div>
+
+                </div>
+
+                <div class="header-actions">
+
+
+<button class="btn btn-primary"
+        id="installButton"
+        style="display: none;">
+
+    <i class="fa-solid fa-download"></i>
+
+    Instalar aplicación
+
+</button>
+
+
+                    <button class="icon-button" onclick="navigate('ventas')">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                        <span class="counter" id="cartCount">0</span>
+                    </button>
+
+                    <button class="icon-button" onclick="navigate('alertas')">
+                        <i class="fa-solid fa-bell"></i>
+                        <span class="counter" id="alertCount">0</span>
+                    </button>
+
+                    <div class="avatar">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+
+                </div>
+
+            </header>
+
+            <section id="content" class="content"></section>
+
+            <footer class="footer">
+                Sandra Variedades — Sistema de Gestión de Inventario y Ventas
+            </footer>
+
+        </main>
+
+    </div>
+
+    <div class="modal-overlay" id="modal">
+
+        <div class="modal">
+
+            <div class="modal-header">
+                <h2 id="modalTitle"></h2>
+
+                <button class="icon-button" onclick="closeModal()">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div id="modalContent"></div>
+
+        </div>
+
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
